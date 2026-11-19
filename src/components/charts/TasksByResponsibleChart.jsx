@@ -5,8 +5,9 @@ const STATUS_SEGMENTS = [
   { key: "backlog", label: "Backlog", color: "#f26aae" },
   { key: "pendente", label: "Pendente", color: "#da4449" },
   { key: "em_andamento", label: "Em Andamento", color: "#008af2" },
-  { key: "aguardando_interno", label: "Aguardando Interno", color: "#f2bb3a" },
-  { key: "aguardando_externo", label: "Aguardando Externo", color: "#eb6308" },
+  { key: "aguardando_interno", label: "Ag. Interno", color: "#f2bb3a" },
+  { key: "aguardando_externo", label: "Ag. Externo", color: "#eb6308" },
+  { key: "retorno_solicitante", label: "Retorno Solicitante", color: "#ab4aba" },
 ];
 
 function firstName(fullName) {
@@ -76,9 +77,9 @@ export function TasksByResponsibleChart({ data }) {
 
       <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-gray-500 dark:text-gray-400">
         {STATUS_SEGMENTS.map(({ key, label, color }) => (
-          <span key={key} className="flex items-center gap-1.5">
+          <span key={key} className="flex items-center gap-1.5 whitespace-nowrap">
             <span
-              className="h-3 w-3 rounded"
+              className="h-3 w-3 shrink-0 rounded"
               style={{ backgroundColor: color }}
             />{" "}
             {label}

@@ -383,6 +383,7 @@ const DISPLAY_STATUS_ORDER = [
   'em_andamento',
   'aguardando_interno',
   'aguardando_externo',
+  'retorno_solicitante',
 ]
 
 export function getTasksByResponsible(tickets) {
