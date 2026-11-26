@@ -99,9 +99,9 @@ const STATUS_MAP = {
   'em execucao': 'em_andamento',
   'aguardando interno': 'bloqueado',
   'aguardando externo': 'bloqueado',
-  // Mantém o mesmo tratamento de SLA que já tinha antes de ser mapeado
-  // explicitamente (caía no fallback "em_andamento")
-  'retorno solicitante': 'em_andamento',
+  // Aguardando retorno (solicitante / Datapar): fora do SLA/prazo, igual aos "aguardando"
+  'retorno datapar': 'bloqueado',
+  'retorno solicitante': 'bloqueado',
   cancelado: 'cancelado',
   concluido: 'concluido',
 }
@@ -126,6 +126,7 @@ const DISPLAY_STATUS_MAP = {
   'em execucao': 'em_andamento',
   'aguardando interno': 'aguardando_interno',
   'aguardando externo': 'aguardando_externo',
+  'retorno datapar': 'retorno_datapar',
   'retorno solicitante': 'retorno_solicitante',
   cancelado: 'cancelado',
   concluido: 'concluido',

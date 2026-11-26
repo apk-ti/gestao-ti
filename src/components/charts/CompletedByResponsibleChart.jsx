@@ -17,11 +17,11 @@ export function CompletedByResponsibleChart({ data }) {
           Nenhum ticket concluído esta semana
         </div>
       ) : (
-        <div className="flex min-h-0 flex-1 items-center gap-2">
+        <div className="flex min-h-0 flex-1 items-center gap-3">
           {/* Área da rosca: largura fixa própria, então o label central é
               centralizado DENTRO dela — não depende de "adivinhar" quanto
               espaço a legenda do lado vai ocupar */}
-          <div className="relative h-full min-w-0 flex-1">
+          <div className="relative h-full w-1/2 min-w-[120px] max-w-[240px] shrink-0">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie
@@ -61,14 +61,14 @@ export function CompletedByResponsibleChart({ data }) {
 
           {/* Legenda própria (em vez do <Legend> do Recharts), assim ela fica
               numa coluna de largura independente e não empurra o centro da rosca */}
-          <ul className="flex max-h-full shrink-0 flex-col justify-center gap-1.5 overflow-y-auto pr-1 text-xs">
+          <ul className="thin-scrollbar flex max-h-full min-w-0 flex-1 flex-col justify-center gap-1.5 overflow-y-auto pr-1 text-xs">
             {byResponsible.map((entry, index) => (
               <li key={entry.name} className="flex items-center gap-1.5 text-gray-600 dark:text-gray-300">
                 <span
                   className="h-2.5 w-2.5 shrink-0 rounded-full"
                   style={{ backgroundColor: COLORS[index % COLORS.length] }}
                 />
-                <span className="truncate">{entry.name}</span>
+                <span className="truncate" title={entry.name}>{entry.name}</span>
               </li>
             ))}
           </ul>

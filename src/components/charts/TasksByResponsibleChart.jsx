@@ -7,6 +7,7 @@ const STATUS_SEGMENTS = [
   { key: "em_andamento", label: "Em Andamento", color: "#008af2" },
   { key: "aguardando_interno", label: "Ag. Interno", color: "#f2bb3a" },
   { key: "aguardando_externo", label: "Ag. Externo", color: "#eb6308" },
+  { key: "retorno_datapar", label: "Retorno Datapar", color: "#094d93" },
   { key: "retorno_solicitante", label: "Retorno Solicitante", color: "#ab4aba" },
 ];
 
@@ -18,7 +19,7 @@ function firstName(fullName) {
 
 export function TasksByResponsibleChart({ data }) {
   return (
-    <div className="panel flex shrink-0 flex-col p-4 lg:h-full lg:min-h-0 lg:flex-1 lg:shrink">
+    <div className="panel flex shrink-0 flex-col p-4 lg:col-span-2 lg:h-full lg:min-h-0 lg:flex-1 lg:shrink xl:col-span-1 xl:min-w-0">
       <h3 className="font-display text-base font-semibold">
         Tarefas por Responsável
       </h3>
@@ -26,11 +27,12 @@ export function TasksByResponsibleChart({ data }) {
         Por status dos chamados
       </p>
 
-      <div className="flex flex-1 flex-col justify-center gap-4">
+      <div className="thin-scrollbar flex min-h-0 flex-1 flex-col overflow-y-auto">
+        <div className="my-auto flex flex-col gap-4 py-1">
         {data.map((row) => {
           return (
             <div key={row.assignee} className="flex items-center gap-3">
-              <div className="flex w-32 shrink-0 items-center gap-2">
+              <div className="flex w-28 shrink-0 items-center gap-2 2xl:w-32">
                 {row.photo ? (
                   <img
                     src={row.photo}
@@ -54,7 +56,7 @@ export function TasksByResponsibleChart({ data }) {
                   return (
                     <div
                       key={key}
-                      className="flex min-w-[20px] items-center justify-center text-[11px] font-semibold text-white"
+                      className="flex min-w-[18px] items-center justify-center text-[11px] font-semibold text-white"
                       style={{
                         backgroundColor: color,
                         flexGrow: count,
@@ -73,6 +75,7 @@ export function TasksByResponsibleChart({ data }) {
             </div>
           );
         })}
+        </div>
       </div>
 
       <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-gray-500 dark:text-gray-400">

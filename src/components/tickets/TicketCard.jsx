@@ -65,9 +65,9 @@ export function TicketCard({ ticket, highlightPriority = false, compact = false 
         {new Date(ticket.createdAt).toLocaleDateString('pt-BR')}
       </p>
 
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <div className="flex -space-x-2">
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-2">
+          <div className="flex shrink-0 -space-x-2">
             {people.map((person) =>
               person.photo ? (
                 <img
@@ -88,13 +88,15 @@ export function TicketCard({ ticket, highlightPriority = false, compact = false 
               )
             )}
           </div>
-          <span className="truncate text-sm font-medium text-gray-700/200 dark:text-gray-400">
+          <span className="line-clamp-2 min-w-0 break-words text-sm font-medium leading-tight text-gray-700/200 dark:text-gray-400">
             {firstName(people[0]?.name)}
             {people.length > 1 ? ` +${people.length - 1}` : ''}
           </span>
         </div>
 
-        <PriorityFlag priority={ticket.priority} />
+        <div className="shrink-0">
+          <PriorityFlag priority={ticket.priority} />
+        </div>
       </div>
 
       {ticket.tags?.length > 0 && (

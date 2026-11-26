@@ -179,7 +179,7 @@ export default function App() {
   return (
     <Layout {...layoutProps}>
       {/* Linha 1 — 6 KPI cards */}
-      <div className="grid shrink-0 grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      <div className="grid shrink-0 grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
         <KpiCard
           icon={Ticket}
           label="Total de Tickets"
@@ -225,13 +225,13 @@ export default function App() {
       </div>
 
       {/* Linha 2 — Evolução + Heatmap (preenchem o espaço disponível) */}
-      <div className="flex min-h-0 flex-1 flex-col gap-3 lg:flex-row">
+      <div className="flex min-h-0 flex-1 flex-col gap-3 lg:min-h-[290px] lg:flex-row">
         <TicketsEvolutionChart data={evolution} />
         <OpeningDensityHeatmap density={density} />
       </div>
 
       {/* Linha 3 — Concluídos por semana + Concluídos por responsável + Tarefas por Responsável */}
-      <div className="flex min-h-0 flex-1 flex-col gap-3 lg:flex-row">
+      <div className="flex min-h-0 flex-1 flex-col gap-3 lg:grid lg:min-h-[640px] lg:grid-cols-2 lg:grid-rows-2 xl:flex xl:min-h-[320px] xl:flex-row">
         <CompletedByWeekChart data={completedByWeek} />
         <CompletedByResponsibleChart data={completedByResponsible} />
         <TasksByResponsibleChart data={tasksByResponsible} />
