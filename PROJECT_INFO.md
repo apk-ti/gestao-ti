@@ -1,4 +1,4 @@
-# Gestão T.I — Dashboard de BI (Tickets)
+# Gestão T.I (APK) — Dashboard de BI (Tickets)
 
 ## 1. Visão geral
 Painel de Business Intelligence para controle de chamados/tickets abertos por uma
