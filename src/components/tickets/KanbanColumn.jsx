@@ -7,7 +7,7 @@ export function KanbanColumn({ title, color, tickets }) {
       // Mobile: largura fixa (~88% da tela) + snap-start, pra rolagem parar
       // alinhada em cada coluna. Desktop (lg+): volta a dividir o espaço
       // igualmente entre as colunas, como antes.
-      className="panel flex h-full w-[88vw] max-w-[360px] shrink-0 snap-start flex-col p-0 lg:w-auto lg:min-w-[210px] lg:flex-1 lg:shrink"
+      className="panel flex h-full w-[88vw] max-w-[22.5rem] shrink-0 snap-start flex-col p-0 lg:w-auto lg:min-w-[9.5rem] lg:flex-1 lg:shrink"
       style={{ backgroundColor: hexToRgba(color, 0.1) }}
     >
       <div className="flex items-center gap-2 border-b border-border-light px-3 py-3 dark:border-border-dark">

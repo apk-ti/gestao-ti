@@ -7,7 +7,7 @@ export function PersonColumn({ person, tickets, color }) {
             // Mesma lógica do KanbanColumn: no mobile cada pessoa ocupa quase
             // a tela toda e a rolagem "encaixa" nela (snap); no desktop volta
             // a dividir o espaço igualmente entre as colunas.
-            className="panel flex h-full w-[85vw] max-w-[340px] shrink-0 snap-start flex-col p-0 lg:w-auto lg:min-w-[220px] lg:flex-1 lg:shrink"
+            className="panel flex h-full w-[85vw] max-w-[21.25rem] shrink-0 snap-start flex-col p-0 lg:w-auto lg:min-w-[9.5rem] lg:flex-1 lg:shrink"
             style={color ? { backgroundColor: hexToRgba(color, 0.1) } : undefined}
         >
             <div className="flex items-center gap-2 border-b border-border-light px-3 py-3 dark:border-border-dark">
@@ -18,7 +18,7 @@ export function PersonColumn({ person, tickets, color }) {
                         className="h-6 w-6 shrink-0 rounded-full object-cover"
                     />
                 ) : (
-                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-blue text-[9px] font-semibold text-white">
+                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-blue text-[0.5625rem] font-semibold text-white">
                         {person.initials}
                     </div>
                 )}

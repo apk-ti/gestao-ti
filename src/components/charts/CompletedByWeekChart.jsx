@@ -2,11 +2,11 @@ import { TrendingUp, TrendingDown } from 'lucide-react'
 
 function ChangeIndicator({ change }) {
   if (change === 'parcial') {
-    return <span className="text-[11px] font-medium text-gray-400 dark:text-gray-500">parcial</span>
+    return <span className="text-[0.6875rem] font-medium text-gray-400 dark:text-gray-500">parcial</span>
   }
 
   if (change == null) {
-    return <span className="text-[11px] text-gray-400 dark:text-gray-500">—</span>
+    return <span className="text-[0.6875rem] text-gray-400 dark:text-gray-500">—</span>
   }
 
   const isUp = change >= 0
@@ -14,8 +14,8 @@ function ChangeIndicator({ change }) {
   const colorClass = isUp ? 'text-brand-green' : 'text-brand-red'
 
   return (
-    <span className={`flex items-center justify-end gap-0.5 text-[11px] font-semibold ${colorClass}`}>
-      <Icon size={12} />
+    <span className={`flex items-center justify-end gap-0.5 text-[0.6875rem] font-semibold ${colorClass}`}>
+      <Icon size="0.75rem" />
       {Math.abs(Math.round(change))}%
     </span>
   )
@@ -25,11 +25,11 @@ export function CompletedByWeekChart({ data }) {
   const { rows, totalConcluidos, mediaPorSemana, taxaConclusao } = data
 
   return (
-    <div className="panel flex h-[340px] shrink-0 flex-col p-4 lg:h-full lg:min-h-0 lg:flex-[0.85] lg:shrink">
+    <div className="panel flex h-[21.25rem] shrink-0 flex-col p-4 lg:h-full lg:min-h-0 lg:flex-[0.85] lg:shrink">
       <h3 className="font-display text-base font-semibold">Chamados concluídos por semana</h3>
       <p className="mb-2 text-xs text-gray-500 dark:text-gray-400">Finalizados nas últimas 5 semanas</p>
 
-      <div className="mb-4 grid shrink-0 grid-cols-3 gap-1.5">
+      <div className="mb-3 grid shrink-0 grid-cols-3 gap-1.5">
         <div className="rounded-lg bg-gray-50 px-1.5 py-2 text-center dark:bg-gray-800/60">
           <p className="text-xl font-semibold leading-tight text-gray-800 dark:text-gray-100">{totalConcluidos}</p>
           <p className="text-xs leading-tight text-gray-500 dark:text-gray-400">concluídos no período</p>
@@ -64,7 +64,7 @@ export function CompletedByWeekChart({ data }) {
 
           return (
             <div key={row.dayRange} className="flex items-center gap-2 text-xs">
-              <span className="w-28 shrink-0 whitespace-nowrap py-1.5 pr-3 leading-tight text-gray-500 dark:text-gray-400">
+              <span className="w-28 shrink-0 whitespace-nowrap py-1 pr-3 leading-tight text-gray-500 dark:text-gray-400">
                 {row.dayRange} <span className="lowercase">{row.monthRange}</span>
               </span>
 

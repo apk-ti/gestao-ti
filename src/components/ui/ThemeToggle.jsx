@@ -15,7 +15,7 @@ export function ThemeToggle() {
                  hover:bg-gray-100 dark:hover:bg-gray-700
                  transition-colors"
     >
-      {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+      {theme === 'dark' ? <Sun size="1.125rem" /> : <Moon size="1.125rem" />}
     </button>
   )
 }

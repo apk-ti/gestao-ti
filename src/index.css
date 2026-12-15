@@ -95,3 +95,21 @@
 .thin-scrollbar {
   scrollbar-width: thin;
 }
+/* Telas grandes / telão: a partir de 1536x864 (px CSS) toda a interface escala
+   proporcionalmente (rem), pela MENOR das duas dimensões — assim o layout
+   "travado na tela" continua cabendo sem scroll e as fontes crescem junto.
+   Em telas menores que isso nada muda (responsividade preservada). */
+@media (min-width: 1536px) and (min-height: 864px) {
+  html {
+    font-size: clamp(16px, min(calc(100vw / 96), calc(100vh / 54)), 40px);
+  }
+}
+
+/* Barra de progresso do tempo de cada colaborador na aba Tickets */
+@keyframes rotate-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [style*="rotate-progress"] { animation: none !important; transform: scaleX(0); }
+}

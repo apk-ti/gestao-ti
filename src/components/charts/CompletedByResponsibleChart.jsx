@@ -1,3 +1,4 @@
+import { useRootScale } from '../../utils/useRootScale'
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from 'recharts'
 
 // Mesma paleta de destaque do painel + alguns tons extras pra comportar mais
@@ -6,9 +7,10 @@ const COLORS = ['#2E7DF7', '#1FA37C', '#F5A623', '#ff6918', '#ff4639', '#8b5cf6'
 
 export function CompletedByResponsibleChart({ data }) {
   const { byResponsible, totalConcluidos } = data
+  const scale = useRootScale()
 
   return (
-    <div className="panel flex h-[300px] shrink-0 flex-col p-4 lg:h-full lg:min-h-0 lg:flex-[0.52] lg:shrink">
+    <div className="panel flex h-[18.75rem] shrink-0 flex-col p-4 lg:h-full lg:min-h-0 lg:flex-[0.52] lg:shrink">
       <h3 className="font-display text-base font-semibold">Concluídos por responsável</h3>
       <p className="mb-1 text-xs text-gray-500 dark:text-gray-400">Tickets concluídos nesta semana</p>
 
@@ -21,7 +23,7 @@ export function CompletedByResponsibleChart({ data }) {
           {/* Área da rosca: largura fixa própria, então o label central é
               centralizado DENTRO dela — não depende de "adivinhar" quanto
               espaço a legenda do lado vai ocupar */}
-          <div className="relative h-full w-1/2 min-w-[120px] max-w-[240px] shrink-0">
+          <div className="relative h-full w-1/2 min-w-[7.5rem] max-w-[15rem] shrink-0">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie
@@ -41,7 +43,7 @@ export function CompletedByResponsibleChart({ data }) {
                   contentStyle={{
                     borderRadius: 12,
                     border: '1px solid var(--tooltip-border)',
-                    fontSize: 12,
+                    fontSize: 12 * scale,
                     backgroundColor: 'var(--tooltip-bg)',
                     color: 'var(--tooltip-text)',
                   }}
@@ -55,7 +57,7 @@ export function CompletedByResponsibleChart({ data }) {
               <span className="font-display text-2xl font-bold text-gray-800 dark:text-gray-100">
                 {totalConcluidos}
               </span>
-              <span className="text-[10px] text-gray-500 dark:text-gray-400">concluídos</span>
+              <span className="text-[0.625rem] text-gray-500 dark:text-gray-400">concluídos</span>
             </div>
           </div>
 

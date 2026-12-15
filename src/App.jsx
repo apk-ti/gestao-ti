@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Ticket,
   Clock,
@@ -16,11 +16,14 @@ import { OpeningDensityHeatmap } from "./components/charts/OpeningDensityHeatmap
 import { CompletedByWeekChart } from "./components/charts/CompletedByWeekChart";
 import { CompletedByResponsibleChart } from "./components/charts/CompletedByResponsibleChart";
 import { TasksByResponsibleChart } from "./components/charts/TasksByResponsibleChart";
-import { KanbanBoard } from "./components/tickets/KanbanBoard";
 import { ExecutionGrid } from "./components/tickets/ExecutionGrid";
+import { TicketsByUser } from "./components/tickets/by-user/TicketsByUser";
+import { groupByUser } from "./components/tickets/by-user/shared";
 import { getTickets, getDashboardData } from "./services/ticketService";
 import { filterTickets } from "./utils/metrics";
 import { DEFAULT_FILTERS } from "./components/layout/FiltersPanel";
+
+// DEV-only: protótipo da aba Tickets por responsável (some do build de produção)
 
 export default function App() {
   const [allTickets, setAllTickets] = useState(null);
@@ -33,6 +36,7 @@ export default function App() {
     if (location.pathname === "/") navigate("/dashboard", { replace: true });
   }, [location.pathname, navigate]);
 
+  
   const activePage =
     location.pathname === "/tickets"
       ? "tickets"
@@ -64,18 +68,31 @@ export default function App() {
   const ROTATION_PAGES = ["dashboard", "tickets", "execucao"];
   const ROTATION_SECONDS = 2 * 60; // 2 minutos
 
+  // Na aba Tickets quem manda é a lista de colaboradores: ela avisa quando
+  // todos passaram DUAS vezes (onComplete) e só então vai pra próxima aba.
+  // Se pausar a troca dos cards, a aba também fica parada. Sem ninguém na
+  // lista, vale o tempo normal de 2 minutos.
+  const peopleCountRef = useRef(0);
+  const [ticketsLeft, setTicketsLeft] = useState(null);
+  const ticketsDriven = () => activePage === "tickets" && peopleCountRef.current > 0;
+
+  const goNextPage = () => {
+    refreshTickets();
+    const currentIndex = ROTATION_PAGES.indexOf(activePage);
+    navigate(PAGE_PATHS[ROTATION_PAGES[(currentIndex + 1) % ROTATION_PAGES.length]]);
+  };
+
   const [secondsLeft, setSecondsLeft] = useState(ROTATION_SECONDS);
 
   useEffect(() => {
     setSecondsLeft(ROTATION_SECONDS);
+    setTicketsLeft(null);
 
     const interval = setInterval(() => {
+      if (ticketsDriven()) return; // a aba Tickets controla o próprio tempo
       setSecondsLeft((prev) => {
         if (prev <= 1) {
-          refreshTickets();
-          const currentIndex = ROTATION_PAGES.indexOf(activePage);
-          const nextPage = ROTATION_PAGES[(currentIndex + 1) % ROTATION_PAGES.length];
-          navigate(PAGE_PATHS[nextPage]);
+          goNextPage();
           return ROTATION_SECONDS;
         }
         return prev - 1;
@@ -112,6 +129,8 @@ export default function App() {
     return filterTickets(allTickets, { ...filters, period: "all" });
   }, [allTickets, filters]);
 
+  peopleCountRef.current = useMemo(() => groupByUser(kanbanTickets).length, [kanbanTickets]);
+
   // Aba "Em Execução" -> mesmo recorte do Kanban, só que restrito ao status
   // em_andamento
   const executionTickets = useMemo(
@@ -126,7 +145,7 @@ export default function App() {
     categories,
     activePage,
     onNavigate: handleNavigate,
-    secondsLeft,
+    secondsLeft: ticketsDriven() ? (ticketsLeft ?? 0) : secondsLeft,
   };
 
   // Só troca a tela por erro se ainda não há dados: numa atualização
@@ -154,7 +173,9 @@ export default function App() {
   if (activePage === "tickets") {
     return (
       <Layout {...layoutProps}>
-        <KanbanBoard tickets={kanbanTickets} />
+        <div className="min-h-0 flex-1">
+          <TicketsByUser tickets={kanbanTickets} onComplete={goNextPage} onSecondsLeft={setTicketsLeft} />
+        </div>
       </Layout>
     );
   }
@@ -179,7 +200,7 @@ export default function App() {
   return (
     <Layout {...layoutProps}>
       {/* Linha 1 — 6 KPI cards */}
-      <div className="grid shrink-0 grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
+      <div className="grid shrink-0 grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         <KpiCard
           icon={Ticket}
           label="Total de Tickets"
@@ -225,13 +246,13 @@ export default function App() {
       </div>
 
       {/* Linha 2 — Evolução + Heatmap (preenchem o espaço disponível) */}
-      <div className="flex min-h-0 flex-1 flex-col gap-3 lg:min-h-[290px] lg:flex-row">
+      <div className="flex min-h-0 flex-1 flex-col gap-3 lg:flex-[0.9] lg:flex-row">
         <TicketsEvolutionChart data={evolution} />
         <OpeningDensityHeatmap density={density} />
       </div>
 
       {/* Linha 3 — Concluídos por semana + Concluídos por responsável + Tarefas por Responsável */}
-      <div className="flex min-h-0 flex-1 flex-col gap-3 lg:grid lg:min-h-[640px] lg:grid-cols-2 lg:grid-rows-2 xl:flex xl:min-h-[320px] xl:flex-row">
+      <div className="flex min-h-0 flex-1 flex-col gap-3 lg:flex-[1.1] lg:flex-row">
         <CompletedByWeekChart data={completedByWeek} />
         <CompletedByResponsibleChart data={completedByResponsible} />
         <TasksByResponsibleChart data={tasksByResponsible} />

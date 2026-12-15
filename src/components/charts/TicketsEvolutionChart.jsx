@@ -1,3 +1,4 @@
+import { useRootScale } from '../../utils/useRootScale'
 import {
   LineChart,
   Line,
@@ -9,7 +10,7 @@ import {
   ResponsiveContainer,
 } from 'recharts'
 
-function EvolutionTick({ x, y, payload, data }) {
+function EvolutionTick({ x, y, payload, data, scale = 1 }) {
   const point = data[payload.index]
   const line1 = point?.dayRange ?? payload.value
   const line2 = point?.monthRange
@@ -17,18 +18,18 @@ function EvolutionTick({ x, y, payload, data }) {
   return (
     <g transform={`translate(${x},${y})`}>
       <text
-        dy={12}
+        dy={12 * scale}
         textAnchor="middle"
-        fontSize={12}
+        fontSize={12 * scale}
         className="fill-gray-600 dark:fill-gray-300"
       >
         {line1}
       </text>
       {line2 && (
         <text
-          dy={22}
+          dy={22 * scale}
           textAnchor="middle"
-          fontSize={11}
+          fontSize={11 * scale}
           className="fill-gray-400 dark:fill-gray-500"
         >
           {line2}
@@ -40,9 +41,10 @@ function EvolutionTick({ x, y, payload, data }) {
 
 export function TicketsEvolutionChart({ data }) {
   const hasTwoLineLabels = data.some((d) => d.monthRange)
+  const scale = useRootScale()
 
   return (
-    <div className="panel flex h-[300px] shrink-0 flex-col p-4 lg:h-full lg:min-h-0 lg:flex-1 lg:shrink">
+    <div className="panel flex h-[18.75rem] shrink-0 flex-col p-4 lg:h-full lg:min-h-0 lg:flex-1 lg:shrink">
       <h3 className="font-display text-base font-semibold">Evolução de tickets</h3>
       <p className="mb-1 text-xs text-gray-500 dark:text-gray-400">
         Contagem de status criados x finalizados
@@ -55,16 +57,16 @@ export function TicketsEvolutionChart({ data }) {
             dataKey="label"
             axisLine={false}
             tickLine={false}
-            height={hasTwoLineLabels ? 36 : 24}
+            height={(hasTwoLineLabels ? 36 : 24) * scale}
             padding={{ left: 12, right: 12 }}
-            tick={hasTwoLineLabels ? <EvolutionTick data={data} /> : { fontSize: 11 }}
+            tick={hasTwoLineLabels ? <EvolutionTick data={data} scale={scale} /> : { fontSize: 11 * scale }}
           />
-          <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 11 }} width={32} />
+          <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 11 * scale }} width={32 * scale} />
           <Tooltip
             contentStyle={{
               borderRadius: 12,
               border: '1px solid var(--tooltip-border)',
-              fontSize: 12,
+              fontSize: 12 * scale,
               backgroundColor: 'var(--tooltip-bg)',
               color: 'var(--tooltip-text)',
             }}
@@ -74,10 +76,10 @@ export function TicketsEvolutionChart({ data }) {
           <Legend
             verticalAlign="top"
             align="right"
-            height={24}
+            height={24 * scale}
             iconType="plainline"
-            iconSize={10}
-            wrapperStyle={{ fontSize: 11 }}
+            iconSize={10 * scale}
+            wrapperStyle={{ fontSize: 11 * scale }}
           />
           <Line
             type="monotone"

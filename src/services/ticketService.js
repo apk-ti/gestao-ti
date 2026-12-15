@@ -13,6 +13,17 @@ import {
 
 // Busca as tasks reais do ClickUp e converte para o formato normalizado "Ticket"
 export async function getTickets() {
+  // DEV: ?data=demo|worst|empty|one|1000 troca a fonte (ver src/dev). Em produção
+  // esse bloco é removido do build.
+  if (import.meta.env.DEV) {
+    const kind = new URLSearchParams(window.location.search).get('data')
+    if (kind && kind !== 'real') {
+      const { getFixture } = await import('../dev/fixtures')
+      const fixture = getFixture(kind)
+      if (fixture) return fixture.map(mapClickUpTaskToTicket)
+    }
+  }
+
   const rawTasks = await fetchClickUpTasks()
   return rawTasks.map(mapClickUpTaskToTicket)
 }

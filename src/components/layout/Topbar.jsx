@@ -29,7 +29,7 @@ export function Topbar({ secondsLeft }) {
           curto — prioriza o título + logo. */}
       {secondsLeft != null && (
         <div className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 rounded-full bg-gray-100 px-3 py-1.5 text-xs font-medium text-gray-600 dark:bg-gray-800 dark:text-gray-300 lg:flex">
-          <Clock size={14} />
+          <Clock size="0.875rem" />
           <span className="tabular-nums">{formatCountdown(secondsLeft)}</span>
         </div>
       )}

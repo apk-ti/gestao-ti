@@ -36,7 +36,7 @@ export function Sidebar({
           title={collapsed ? "Expandir menu" : "Recolher menu"}
           className="flex h-8 w-8 items-center justify-center rounded-lg text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600 dark:hover:bg-gray-800 dark:hover:text-gray-300"
         >
-          {collapsed ? <ChevronsRight size={16} /> : <ChevronsLeft size={16} />}
+          {collapsed ? <ChevronsRight size="1rem" /> : <ChevronsLeft size="1rem" />}
         </button>
       </div>
 
@@ -55,7 +55,7 @@ export function Sidebar({
                   : "text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800"
                 }`}
             >
-              <Icon size={18} className="shrink-0" />
+              <Icon size="1.125rem" className="shrink-0" />
               {!collapsed && label}
             </button>
           );
@@ -70,7 +70,7 @@ export function Sidebar({
 
           <div className="flex flex-col gap-3">
             <div className="flex items-center gap-2 px-3 font-display text-sm font-semibold text-gray-500 dark:text-gray-400">
-              <SlidersHorizontal size={16} />
+              <SlidersHorizontal size="1rem" />
               Filtros
             </div>
             <FiltersPanel

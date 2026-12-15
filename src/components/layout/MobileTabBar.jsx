@@ -25,13 +25,13 @@ export function MobileTabBar({ activePage, onNavigate }) {
           <button
             key={key}
             onClick={() => onNavigate(key)}
-            className={`flex flex-1 flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-medium transition-colors ${
+            className={`flex flex-1 flex-col items-center justify-center gap-0.5 py-2 text-[0.625rem] font-medium transition-colors ${
               isActive
                 ? "text-brand-blue"
                 : "text-gray-400 dark:text-gray-500"
             }`}
           >
-            <Icon size={20} strokeWidth={isActive ? 2.5 : 2} />
+            <Icon size="1.25rem" strokeWidth={isActive ? 2.5 : 2} />
             {label}
           </button>
         );
@@ -40,9 +40,9 @@ export function MobileTabBar({ activePage, onNavigate }) {
       <button
         onClick={toggleTheme}
         aria-label="Alternar tema"
-        className="flex flex-1 flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-medium text-gray-400 dark:text-gray-500"
+        className="flex flex-1 flex-col items-center justify-center gap-0.5 py-2 text-[0.625rem] font-medium text-gray-400 dark:text-gray-500"
       >
-        {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
+        {theme === "dark" ? <Sun size="1.25rem" /> : <Moon size="1.25rem" />}
         Tema
       </button>
     </nav>

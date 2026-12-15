@@ -54,7 +54,7 @@ const GRANULARITY_LABEL = {
 
 function Legend() {
   return (
-    <div className="mt-2 flex shrink-0 flex-wrap items-center justify-end gap-2 text-[10px] text-gray-500 dark:text-gray-400">
+    <div className="mt-1 flex shrink-0 flex-wrap items-center justify-end gap-2 text-[0.625rem] text-gray-500 dark:text-gray-400">
       {["1-2", "3-5", "6-10", "11-15", "16+"].map((label, i) => (
         <div key={label} className="flex items-center gap-1">
           <span className={`h-2.5 w-2.5 rounded ${BUCKETS[i + 1].className}`} />
@@ -67,8 +67,8 @@ function Legend() {
 
 function CalendarView({ weeks }) {
   return (
-    <div className="grid flex-1 min-h-0 grid-rows-[auto_repeat(6,minmax(22px,1fr))] gap-1">
-      <div className="grid grid-cols-7 gap-1 text-[10px] text-gray-500 dark:text-gray-400">
+    <div className="grid flex-1 grid-rows-[auto_repeat(6,1fr)] gap-0.5">
+      <div className="grid grid-cols-7 gap-1 text-[0.625rem] text-gray-500 dark:text-gray-400">
         {WEEKDAY_LABELS.map((day) => (
           <div key={day} className="text-center">
             {day}
@@ -84,7 +84,7 @@ function CalendarView({ weeks }) {
               <div
                 key={day.date.toISOString()}
                 title={`${day.dayNumber}: ${day.count} finalizado(s)`}
-                className={`relative flex items-start justify-start rounded-md p-1 text-[10px] font-medium
+                className={`relative flex items-start justify-start rounded-md p-0.5 pl-1 leading-none text-[0.625rem] font-medium
                   ${day.inCurrentMonth ? bucket.className : "bg-transparent"}
                   ${day.inCurrentMonth ? bucket.text : "text-gray-300 dark:text-gray-700"}
                   ${day.isToday ? "ring-2 ring-brand-blue ring-offset-1 ring-offset-white dark:ring-offset-surface-dark-card" : ""}
@@ -124,7 +124,7 @@ function AggregateView({ buckets }) {
             >
               {bucket.count}
             </div>
-            <span className="text-[10px] text-gray-500 dark:text-gray-400">
+            <span className="text-[0.625rem] text-gray-500 dark:text-gray-400">
               {bucket.label}
             </span>
           </div>
@@ -138,11 +138,11 @@ export function OpeningDensityHeatmap({ density }) {
   const isAggregate = density.mode === "aggregate";
 
   return (
-    <div className="panel flex h-[340px] shrink-0 flex-col p-4 lg:h-full lg:min-h-0 lg:flex-1 lg:shrink">
+    <div className="panel flex h-[21.25rem] shrink-0 flex-col p-4 lg:h-full lg:min-h-0 lg:flex-1 lg:shrink">
       <h3 className="font-display text-base font-semibold">
         Densidade de finalizações
       </h3>
-      <p className="mb-3 text-xs capitalize text-gray-500 dark:text-gray-400">
+      <p className="mb-2 text-xs capitalize text-gray-500 dark:text-gray-400">
         {isAggregate
           ? `Chamados finalizados ${GRANULARITY_LABEL[density.granularity]}`
           : `Chamados finalizados por dia — ${MONTH_NAME}`}

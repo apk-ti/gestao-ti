@@ -36,7 +36,7 @@ export function TicketCard({ ticket, highlightPriority = false, compact = false 
         <p className="line-clamp-2 text-xs font-medium text-gray-800 dark:text-gray-100">{ticket.title}</p>
 
         <div className="flex items-center justify-between">
-          <span className="text-[10px] text-gray-400 dark:text-gray-500">
+          <span className="text-[0.625rem] text-gray-400 dark:text-gray-500">
             {new Date(ticket.createdAt).toLocaleDateString('pt-BR')}
           </span>
           <PriorityFlag priority={ticket.priority} compact />
@@ -65,7 +65,7 @@ export function TicketCard({ ticket, highlightPriority = false, compact = false 
         {new Date(ticket.createdAt).toLocaleDateString('pt-BR')}
       </p>
 
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
         <div className="flex min-w-0 items-center gap-2">
           <div className="flex shrink-0 -space-x-2">
             {people.map((person) =>
@@ -81,14 +81,14 @@ export function TicketCard({ ticket, highlightPriority = false, compact = false 
                 <div
                   key={person.name}
                   title={person.name}
-                  className="flex h-6 w-6 items-center justify-center rounded-full border-2 border-surface-card bg-brand-blue text-[9px] font-semibold text-white dark:border-surface-dark-card"
+                  className="flex h-6 w-6 items-center justify-center rounded-full border-2 border-surface-card bg-brand-blue text-[0.5625rem] font-semibold text-white dark:border-surface-dark-card"
                 >
                   {person.initials}
                 </div>
               )
             )}
           </div>
-          <span className="line-clamp-2 min-w-0 break-words text-sm font-medium leading-tight text-gray-700/200 dark:text-gray-400">
+          <span className="line-clamp-2 min-w-0 text-sm font-medium leading-tight text-gray-700/200 dark:text-gray-400">
             {firstName(people[0]?.name)}
             {people.length > 1 ? ` +${people.length - 1}` : ''}
           </span>

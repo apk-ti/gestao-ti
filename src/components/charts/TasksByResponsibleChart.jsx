@@ -19,7 +19,7 @@ function firstName(fullName) {
 
 export function TasksByResponsibleChart({ data }) {
   return (
-    <div className="panel flex shrink-0 flex-col p-4 lg:col-span-2 lg:h-full lg:min-h-0 lg:flex-1 lg:shrink xl:col-span-1 xl:min-w-0">
+    <div className="panel flex shrink-0 flex-col p-4 lg:h-full lg:min-h-0 lg:flex-1 lg:shrink">
       <h3 className="font-display text-base font-semibold">
         Tarefas por Responsável
       </h3>
@@ -28,11 +28,11 @@ export function TasksByResponsibleChart({ data }) {
       </p>
 
       <div className="thin-scrollbar flex min-h-0 flex-1 flex-col overflow-y-auto">
-        <div className="my-auto flex flex-col gap-4 py-1">
+        <div className="my-auto flex flex-col gap-2">
         {data.map((row) => {
           return (
             <div key={row.assignee} className="flex items-center gap-3">
-              <div className="flex w-28 shrink-0 items-center gap-2 2xl:w-32">
+              <div className="flex w-32 shrink-0 items-center gap-2">
                 {row.photo ? (
                   <img
                     src={row.photo}
@@ -40,7 +40,7 @@ export function TasksByResponsibleChart({ data }) {
                     className="h-6 w-6 shrink-0 rounded-full object-cover"
                   />
                 ) : (
-                  <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-blue text-[10px] font-semibold text-white">
+                  <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-blue text-[0.625rem] font-semibold text-white">
                     {row.initials}
                   </div>
                 )}
@@ -56,7 +56,7 @@ export function TasksByResponsibleChart({ data }) {
                   return (
                     <div
                       key={key}
-                      className="flex min-w-[18px] items-center justify-center text-[11px] font-semibold text-white"
+                      className="flex min-w-[1.25rem] items-center justify-center text-[0.6875rem] font-semibold text-white"
                       style={{
                         backgroundColor: color,
                         flexGrow: count,
@@ -78,7 +78,7 @@ export function TasksByResponsibleChart({ data }) {
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-gray-500 dark:text-gray-400">
+      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.6875rem] text-gray-500 dark:text-gray-400">
         {STATUS_SEGMENTS.map(({ key, label, color }) => (
           <span key={key} className="flex items-center gap-1.5 whitespace-nowrap">
             <span

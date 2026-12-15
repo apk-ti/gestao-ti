@@ -31,7 +31,7 @@ export function Layout({
           activePage={activePage}
           onNavigate={onNavigate}
         />
-        <main className="flex flex-col gap-3 p-3 pb-24 thin-scrollbar lg:min-h-0 lg:flex-1 lg:gap-4 lg:overflow-y-auto lg:overflow-x-hidden lg:p-4 lg:pb-4">
+        <main className="flex flex-col gap-3 p-3 pb-24 lg:min-h-0 lg:flex-1 lg:gap-4 lg:overflow-hidden lg:p-4 lg:pb-4">
           {children}
         </main>
       </div>

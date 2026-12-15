@@ -11,6 +11,7 @@ import {
   weekRangeLabel,
 } from './dateHelpers'
 import { isWithinInterval, isSameDay, startOfDay, startOfWeek, subDays, subWeeks, addDays } from 'date-fns'
+import { UNASSIGNED_NAME } from '../services/clickupClient'
 
 // -----------------------------------------------------------------------------
 // META DE SLA — calculada a partir do histórico real do time, não de um prazo
@@ -396,12 +397,14 @@ export function getTasksByResponsible(tickets) {
         t.displayStatus &&
         t.displayStatus !== 'cancelado' &&
         t.displayStatus !== 'concluido' &&
-        t.displayStatus !== 'fila' // Fila não tem responsável: fica só no Kanban
+        t.displayStatus !== 'fila' // Fila não tem responsável: fica fora do gráfico
     )
     .forEach((t) => {
       const people = t.assignees?.length ? t.assignees : [{ name: t.assignee, photo: t.assigneePhoto, initials: t.assigneeInitials }]
 
       people.forEach((person) => {
+        // Sem responsável definido não entra no gráfico
+        if (!person?.name || person.name === UNASSIGNED_NAME) return
         if (!byAssignee[person.name]) {
           byAssignee[person.name] = {
             assignee: person.name,
