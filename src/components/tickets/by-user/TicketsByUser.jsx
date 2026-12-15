@@ -14,7 +14,7 @@ const PASSES = 2
 // gráfico "Tarefas por Responsável" do Dashboard).
 function StatusSegments({ byStatus }) {
   return (
-    <div className="flex h-5 overflow-hidden rounded-md bg-gray-100 dark:bg-gray-800">
+    <div className="flex h-5 w-full overflow-hidden rounded-md bg-gray-100 dark:bg-gray-800">
       {byStatus.map(({ key, count }) => (
         <div
           key={key}
@@ -94,8 +94,16 @@ export function TicketsByUser({ tickets, onComplete, onSecondsLeft }) {
         {groups.map(({ person, tickets: list, byStatus, urgent }) => {
           const active = person.name === currentName
           return (
-            <button
+            <div
               key={person.name}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault()
+                  e.currentTarget.click()
+                }
+              }}
               onClick={() => {
                 setSelected(person.name)
                 slotRef.current = 0
@@ -103,11 +111,11 @@ export function TicketsByUser({ tickets, onComplete, onSecondsLeft }) {
                 setBarKey((k) => k + 1)
               }}
               aria-current={active ? 'true' : undefined}
-              className={`panel relative flex w-52 shrink-0 snap-start flex-col justify-center gap-2.5 overflow-hidden px-3 pb-4 pt-2.5 text-left transition-colors lg:min-h-[5.25rem] lg:w-auto lg:flex-1 lg:shrink-0 ${
+              className={`panel relative flex cursor-pointer w-52 shrink-0 snap-start flex-col items-stretch justify-center gap-2.5 overflow-hidden px-3 pb-4 pt-2.5 text-left transition-colors lg:min-h-[5.25rem] lg:w-auto lg:flex-1 lg:shrink-0 ${
                 active ? '' : 'hover:bg-gray-50 dark:hover:bg-white/[0.03]'
               }`}
             >
-              <span className="flex items-center gap-2.5">
+              <span className="flex w-full items-center gap-2.5">
                 <Avatar person={person} size="2rem" />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-display text-sm font-semibold text-gray-800 dark:text-gray-100" title={person.name}>
@@ -123,15 +131,6 @@ export function TicketsByUser({ tickets, onComplete, onSecondsLeft }) {
                 </span>
               </span>
               <StatusSegments byStatus={byStatus} />
-              {active && (
-                // Destaque do selecionado: triângulo no canto superior direito
-                // (o overflow-hidden do card já recorta no arredondamento)
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute right-0 top-0 h-7 w-7 bg-brand-blue"
-                  style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%)' }}
-                />
-              )}
               {active && showBar && (
                 <span
                   key={`${person.name}-${barKey}`}
@@ -140,7 +139,7 @@ export function TicketsByUser({ tickets, onComplete, onSecondsLeft }) {
                   style={{ animation: `rotate-progress ${ROTATE_SECONDS}s linear forwards`, animationPlayState: playing ? 'running' : 'paused' }}
                 />
               )}
-            </button>
+            </div>
           )
         })}
       </nav>
