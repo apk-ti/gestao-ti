@@ -2,11 +2,11 @@ import { UNASSIGNED_NAME } from "../../services/clickupClient";
 
 // Mesmas cores usadas no ClickUp para cada status
 const STATUS_SEGMENTS = [
-  { key: "backlog", label: "Backlog", color: "#f26aae" },
-  { key: "pendente", label: "Pendente", color: "#da4449" },
-  { key: "em_andamento", label: "Em Andamento", color: "#008af2" },
-  { key: "aguardando_interno", label: "Ag. Interno", color: "#f2bb3a" },
-  { key: "aguardando_externo", label: "Ag. Externo", color: "#eb6308" },
+  { key: "backlog", label: "Backlog", color: "#ff66a4" },
+  { key: "pendente", label: "Pendente", color: "#e5484d" },
+  { key: "em_andamento", label: "Em Andamento", color: "#0091ff" },
+  { key: "aguardando_interno", label: "Ag. Interno", color: "#ffb300" },
+  { key: "aguardando_externo", label: "Ag. Externo", color: "#f76808" },
   { key: "retorno_datapar", label: "Retorno Datapar", color: "#094d93" },
   { key: "retorno_solicitante", label: "Retorno Solicitante", color: "#ab4aba" },
 ];

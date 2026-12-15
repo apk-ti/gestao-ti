@@ -128,6 +128,8 @@ const DISPLAY_STATUS_MAP = {
   'aguardando externo': 'aguardando_externo',
   'retorno datapar': 'retorno_datapar',
   'retorno solicitante': 'retorno_solicitante',
+  'pre-encerrado': 'pre_encerrado',
+  'pre encerrado': 'pre_encerrado',
   cancelado: 'cancelado',
   concluido: 'concluido',
 }

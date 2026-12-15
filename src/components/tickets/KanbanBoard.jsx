@@ -2,11 +2,11 @@ import { KanbanColumn } from "./KanbanColumn";
 
 const COLUMNS = [
   { key: "fila", title: "Fila", color: "#85d9cf" },
-  { key: "pendente", title: "Pendente", color: "#da4449" },
-  { key: "aguardando_interno", title: "Aguardando Interno", color: "#f2bb3a" },
-  { key: "aguardando_externo", title: "Aguardando Externo", color: "#eb6308" },
+  { key: "pendente", title: "Pendente", color: "#e5484d" },
+  { key: "aguardando_interno", title: "Aguardando Interno", color: "#ffb300" },
+  { key: "aguardando_externo", title: "Aguardando Externo", color: "#f76808" },
   { key: "retorno_datapar", title: "Retorno Datapar", color: "#094d93" },
-  { key: "backlog", title: "Backlog", color: "#f26aae" },
+  { key: "backlog", title: "Backlog", color: "#ff66a4" },
 ];
 
 export function KanbanBoard({ tickets }) {

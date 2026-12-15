@@ -397,6 +397,7 @@ export function getTasksByResponsible(tickets) {
         t.displayStatus &&
         t.displayStatus !== 'cancelado' &&
         t.displayStatus !== 'concluido' &&
+        t.displayStatus !== 'pre_encerrado' &&
         t.displayStatus !== 'fila' // Fila não tem responsável: fica fora do gráfico
     )
     .forEach((t) => {

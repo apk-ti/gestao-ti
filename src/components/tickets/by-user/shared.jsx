@@ -5,12 +5,13 @@ import { UNASSIGNED_NAME } from '../../../services/clickupClient'
 // Cores iguais às do Kanban / gráfico "Tarefas por Responsável"
 export const STATUS_META = {
   fila: { label: 'Fila', color: '#85d9cf' },
-  pendente: { label: 'Pendente', color: '#da4449' },
-  aguardando_interno: { label: 'Ag. Interno', color: '#f2bb3a' },
-  aguardando_externo: { label: 'Ag. Externo', color: '#eb6308' },
+  pendente: { label: 'Pendente', color: '#e5484d' },
+  aguardando_interno: { label: 'Ag. Interno', color: '#ffb300' },
+  aguardando_externo: { label: 'Ag. Externo', color: '#f76808' },
   retorno_datapar: { label: 'Retorno Datapar', color: '#094d93' },
   retorno_solicitante: { label: 'Retorno Solicitante', color: '#ab4aba' },
-  backlog: { label: 'Backlog', color: '#f26aae' },
+  pre_encerrado: { label: 'Pré-encerrado', color: '#aac2ff' },
+  backlog: { label: 'Backlog', color: '#ff66a4' },
 }
 
 // Mesmo escopo do Kanban de hoje (+ Retorno Solicitante, que ele não mostrava).

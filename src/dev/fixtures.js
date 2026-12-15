@@ -33,7 +33,7 @@ const P = {
 const S = {
   fila: ['fila', 'open'], backlog: ['backlog', 'unstarted'], pendente: ['pendente', 'unstarted'], exec: ['em execução', 'custom'],
   ai: ['aguardando interno', 'custom'], ae: ['aguardando externo', 'custom'], rd: ['retorno datapar', 'custom'],
-  rs: ['retorno solicitante', 'custom'], canc: ['cancelado', 'done'], conc: ['concluido', 'closed'],
+  rs: ['retorno solicitante', 'custom'], pe: ['pré-encerrado', 'done'], canc: ['cancelado', 'done'], conc: ['concluido', 'closed'],
 }
 
 const LONG_TITLE =
@@ -106,6 +106,8 @@ function buildWorst() {
   out.push(task({ s: 'backlog', assignees: [P.sam], createdDays: 1095 })) // 3 anos
   out.push(task({ s: 'backlog', assignees: [P.sam], createdDays: -9 })) // data futura
   out.push(task({ s: 'rs', assignees: [P.sam], start: '0' })) // timestamp zero (cai pro date_created)
+  out.push(task({ s: 'pe', assignees: [P.sam] }))
+  out.push(task({ s: 'pe', assignees: [P.sam] }))
 
   // Concluídos / cancelados (alimentam KPIs e gráficos): todos os usuários, ciclos de 0 h a 400 dias
   people.forEach((p, i) => {
